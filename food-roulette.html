@@ -65,9 +65,12 @@
 
   [hidden] { display:none !important; }
   /* ---------- spinning ---------- */
-  .spin-stage { min-height:calc(100vh - 32px); display:flex; flex-direction:column; justify-content:center; padding-bottom:24px; }
-  .now { font-family:"Press Start 2P", monospace; font-size:14px; color:var(--cyan); text-align:center; margin:24px 0 20px; }
-  .machine { background:var(--card); border:2px solid var(--yellow); border-radius:8px; padding:18px 14px; }
+  .credit { font-size:9px; color:#6f6696; text-align:center; position:fixed; left:0; right:0; bottom:2px; z-index:2; margin:0; line-height:1.5; }
+  #idle .credit { display:none; }
+  .credit a { color:#63f5e5; }
+  .spin-stage { position:absolute; inset:0; overflow:hidden; }
+  .now { font-family:"Press Start 2P", monospace; font-size:14px; color:var(--cyan); text-align:center; position:absolute; left:0; right:0; bottom:calc(50% + 190px); margin:0; }
+  .machine { position:absolute; left:16px; right:16px; top:calc(50% - 80px); transform:translateY(-50%); background:var(--card); border:2px solid var(--yellow); border-radius:8px; padding:18px 14px; }
   .reels { display:flex; justify-content:center; gap:10px; background:#0c0a1c; border:2px solid var(--purple); border-radius:6px; padding:10px; }
   .reel { position:relative; width:112px; height:120px; box-sizing:border-box; overflow:hidden; background:var(--bg); border:2px solid var(--cyan); border-radius:4px; }
   .reel.stop { border-color:var(--yellow); }
@@ -80,21 +83,21 @@
   .tri { position:absolute; top:50%; width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%); z-index:3; }
   .tri.l { left:-14px; border-left:12px solid var(--yellow); }
   .tri.r { right:-14px; border-right:12px solid var(--yellow); }
-  .machine-foot { font-family:"DotGothic16", sans-serif; font-size:14px; color:#cfc8ea; text-align:center; margin-top:14px; }
+  .machine-foot { font-family:"DotGothic16", sans-serif; font-size:14px; color:#cfc8ea; text-align:center; position:absolute; left:16px; right:16px; top:calc(50% + 22px); margin:0; }
 
   /* ---------- jackpot ---------- */
-  .jackpot-stage { position:relative; overflow:hidden; min-height:calc(100vh - 32px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .jackpot-stage { position:absolute; inset:0; overflow:hidden; padding:56px 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   .rays { position:absolute; inset:-40%; pointer-events:none;
     background:repeating-conic-gradient(from 0deg, rgba(251,230,93,.16) 0deg 7deg, transparent 7deg 20deg);
     -webkit-mask-image:radial-gradient(circle, #000 0%, transparent 60%); mask-image:radial-gradient(circle, #000 0%, transparent 60%);
     animation:spinRays 18s linear infinite; }
-  .glow { position:absolute; left:50%; top:45%; width:300px; height:300px; transform:translate(-50%,-50%); pointer-events:none;
+  .glow { position:absolute; left:50%; top:50%; width:300px; height:300px; transform:translate(-50%,-50%); pointer-events:none;
     background:radial-gradient(circle, rgba(255,103,181,.35) 0%, transparent 65%); }
   @keyframes spinRays { to { transform:rotate(360deg); } }
-  .jp-title { position:relative; z-index:2; font-family:"Press Start 2P", monospace; font-size:34px; line-height:1.3; color:var(--yellow);
-    text-shadow:3px 3px 0 var(--pink); animation:bounce 1s ease-in-out infinite; margin:0 0 18px; }
+  .jp-title { position:absolute; left:0; right:0; bottom:calc(50% + 140px); z-index:2; font-family:"Press Start 2P", monospace; font-size:34px; line-height:1.3; color:var(--yellow);
+    text-shadow:3px 3px 0 var(--pink); animation:bounce 1s ease-in-out infinite; margin:0; }
   @keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
-  .jp-icons { position:relative; z-index:2; display:flex; gap:14px; justify-content:center; }
+  .jp-icons { position:absolute; left:50%; top:calc(50% - 80px); transform:translate(-50%,-50%); z-index:2; display:flex; gap:14px; justify-content:center; }
   .jp-icons img { width:84px; height:84px; animation:bob 1.2s ease-in-out infinite; }
   .jp-icons img:nth-child(2) { animation-delay:.2s; }
   .jp-icons img:nth-child(3) { animation-delay:.4s; }
@@ -174,6 +177,8 @@
     <p class="count" id="count"></p>
     <p class="empty" id="empty" hidden>候補が0件です。条件を変更してください</p>
     <button class="arcade" id="start">GAME START<small>ランダムでご飯を決める！</small></button>
+    <p class="credit">Powered by <a href="https://webservice.recruit.co.jp/" target="_blank" rel="noopener">ホットペッパーグルメ Webサービス</a></p>
+    
   </section>
 
   <!-- 2. スロット抽選 (spinning) -->
@@ -227,9 +232,12 @@
       <button class="ghost" id="change">条件を変更する</button>
       <div class="toast" id="toast"></div>
     </div>
+    <p class="machine-foot" style="position:static;margin-top:16px;font-size:11px;color:#8a7fb0;">掲載情報は取得時点の内容です。営業時間や休業日は変わることがあるので、行く前に確認してください。</p>
   </section>
 
-  <p class="machine-foot" style="margin-top:24px;font-size:11px;color:#8a7fb0;">掲載情報は取得時点の内容です。営業時間や休業日は変わることがあるので、行く前に確認してください。</p>
+  <p class="credit">Powered by <a href="https://webservice.recruit.co.jp/" target="_blank" rel="noopener">ホットペッパーグルメ Webサービス</a></p>
+    
+
 </main>
 
 <script>
@@ -287,10 +295,17 @@
   });
   fill("ward", wards);
   fill("genre", [...new Set(shops.map(s => s[3]))].sort(sortJa));
-  fill("budget", [...new Set(shops.map(s => s[4]).filter(Boolean))].sort(sortJa));
+  fill("budget", [...new Set(shops.map(s => s[4]).filter(Boolean))].sort((a, b) => (parseInt((a.match(/\d+/) || ["0"])[0], 10)) - (parseInt((b.match(/\d+/) || ["0"])[0], 10))));
+  function budgetLabel(v) {
+    const m = String(v).match(/^(\d+)\s*～\s*(\d+)円$/);
+    if (!m) return v;
+    const lo = +m[1], hi = +m[2], f = n => n.toLocaleString("ja-JP");
+    return lo <= 1 ? "〜" + f(hi) + "円" : f(lo - 1) + "円〜" + f(hi) + "円";
+  }
+  $("budget").querySelectorAll("option").forEach(o => { if (o.value) o.textContent = budgetLabel(o.value); });
   function setTowns() {
     const w = $("ward").value;
-    const list = [...new Set(shops.filter(s => !w || s[1] === w).map(s => s[2]))].sort(sortJa);
+    const list = [...new Set(shops.map(s => s[2]))].sort(sortJa);
     $("town").innerHTML = '<option value="">すべての町</option>';
     fill("town", list);
   }
@@ -304,8 +319,20 @@
     $("start").disabled = n === 0;
     $("empty").hidden = n !== 0;
   }
-  $("ward").addEventListener("change", () => { setTowns(); updateIdle(); });
-  ["town", "genre", "budget"].forEach(id => $(id).addEventListener("change", updateIdle));
+  $("ward").addEventListener("change", () => {
+    const w = $("ward").value, t = $("town").value;
+    if (w && t && !shops.some(s => s[1] === w && s[2] === t)) $("town").value = "";
+    updateIdle();
+  });
+  $("town").addEventListener("change", () => {
+    const t = $("town").value;
+    if (t) {
+      const ws = [...new Set(shops.filter(s => s[2] === t).map(s => s[1]))];
+      $("ward").value = ws.length === 1 ? ws[0] : "";
+    }
+    updateIdle();
+  });
+  ["genre", "budget"].forEach(id => $(id).addEventListener("change", updateIdle));
   setTowns();
   updateIdle();
 
@@ -373,7 +400,7 @@
     $("resName").textContent = current[0];
     $("rArea").textContent = current[1] + " " + current[2];
     $("rGenre").textContent = current[3];
-    $("rBudget").textContent = current[4] || "-";
+    $("rBudget").textContent = budgetLabel(current[4] || "-");
     $("goLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("東京 " + current[0] + " " + current[2]);
     $("toast").textContent = "";
   }
